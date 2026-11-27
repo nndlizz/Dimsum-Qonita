@@ -345,128 +345,128 @@
                         <div class="gallery-number">KEGIATAN 05</div>
                         <h5>Proses Pencetakan Dimsum</h5>
                         <p>
-                            Proses pencetakan dimsum yang dilakukan oleh Tim atau Pekerja.
+                           Proses pencetakan dimsum yang dilakukan oleh Tim atau Pekerja.
                         </p>
-                    </div>
-                </div>
-                <!-- FOTO 6 -->
-                <div class="gallery-card">
-                    <img src="{{ asset('uploads/gallery/produksi2.jpeg') }}"
-                         alt="Partisipasi acara Dimsum Qonita">
+                  </div>
+               </div>
+               <!-- FOTO 6 -->
+               <div class="gallery-card">
+                  <img src="{{ asset('uploads/gallery/produksi2.jpeg') }}"
+                        alt="Partisipasi acara Dimsum Qonita">
 
-                    <div class="gallery-content">
+                  <div class="gallery-content">
                         <div class="gallery-number">KEGIATAN 06</div>
                         <h5>Pemotongan Toping</h5>
                         <p>
-                            Proses pemotongan untuk toping dibagian atas dimsum yang dilakukan oleh Pekerja.
+                           Proses pemotongan untuk toping dibagian atas dimsum yang dilakukan oleh Pekerja.
                         </p>
-                    </div>
-                </div>
-                <!-- FOTO 7 -->
-                <div class="gallery-card">
-                    <img src="{{ asset('uploads/gallery/review1.jpeg') }}"
-                         alt="Partisipasi acara Dimsum Qonita">
+                  </div>
+               </div>
+               <!-- FOTO 7 -->
+               <div class="gallery-card">
+                  <img src="{{ asset('uploads/gallery/review1.jpeg') }}"
+                        alt="Partisipasi acara Dimsum Qonita">
 
-                    <div class="gallery-content">
+                  <div class="gallery-content">
                         <div class="gallery-number">KEGIATAN 07</div>
                         <h5>Review Menu</h5>
                         <p>
-                            Review yang dilakukan oleh salah satu Selegram di Purwakarta "Mas Blangkon" yang mereview menu andalan dan semua jenis dimsum yang diproduksi oleh Qonita Food Store.
+                           Review yang dilakukan oleh salah satu Selegram di Purwakarta "Mas Blangkon" yang mereview menu andalan dan semua jenis dimsum yang diproduksi oleh Qonita Food Store.
                         </p>
-                    </div>
-                </div>
-                <!-- FOTO 8 -->
-                <div class="gallery-card">
-                    <img src="{{ asset('uploads/gallery/review2.jpeg') }}"
-                         alt="Partisipasi acara Dimsum Qonita">
+                  </div>
+               </div>
+               <!-- FOTO 8 -->
+               <div class="gallery-card">
+                  <img src="{{ asset('uploads/gallery/review2.jpeg') }}"
+                        alt="Partisipasi acara Dimsum Qonita">
 
-                    <div class="gallery-content">
+                  <div class="gallery-content">
                         <div class="gallery-number">KEGIATAN 08</div>
                         <h5>Review Menu</h5>
                         <p>
-                            Review yang dilakukan oleh salah satu Selegram sekaligus Food Vlogger di Purwakarta "Mila" yang mereview menu andalan dan semua jenis dimsum yang diproduksi oleh Qonita Food Store.
+                           Review yang dilakukan oleh salah satu Selegram sekaligus Food Vlogger di Purwakarta "Mila" yang mereview menu andalan dan semua jenis dimsum yang diproduksi oleh Qonita Food Store.
                         </p>
-                    </div>
-                </div>
-                <!-- FOTO 9 -->
-                <div class="gallery-card">
-                    <img src="{{ asset('uploads/gallery/bestproduk.jpeg') }}"
-                         alt="Partisipasi acara Dimsum Qonita">
+                  </div>
+               </div>
+               <!-- FOTO 9 -->
+               <div class="gallery-card">
+                  <img src="{{ asset('uploads/gallery/bestproduk.jpeg') }}"
+                        alt="Partisipasi acara Dimsum Qonita">
 
-                    <div class="gallery-content">
+                  <div class="gallery-content">
                         <div class="gallery-number">KEGIATAN 09</div>
                         <h5>Best Produk</h5>
                         <p>
-                            Menu andalan atau Menu favorit yang banyak diminati oleh konsumen Qonita Food Store.
+                           Menu andalan atau Menu favorit yang banyak diminati oleh konsumen Qonita Food Store.
                         </p>
-                    </div>
-                </div>
-                <!-- FOTO 10 -->
-                <div class="gallery-card">
-                    <img src="{{ asset('uploads/gallery/berbagi.jpeg') }}"
-                         alt="Partisipasi acara Dimsum Qonita">
+                  </div>
+               </div>
+               <!-- FOTO 10 -->
+               <div class="gallery-card">
+                  <img src="{{ asset('uploads/gallery/berbagi.jpeg') }}"
+                        alt="Partisipasi acara Dimsum Qonita">
 
-                    <div class="gallery-content">
+                  <div class="gallery-content">
                         <div class="gallery-number">KEGIATAN 10</div>
                         <h5>Berbagi Dimsum Qonita</h5>
                         <p>
-                            Kegiatan berbagi dimsum gratis yang dilakukan oleh Qonita Food Store pada Bulan Ramadhan. 
+                           Kegiatan berbagi dimsum gratis yang dilakukan oleh Qonita Food Store pada Bulan Ramadhan. 
                         </p>
-                    </div>
-                </div>
+                  </div>
+               </div>
 
             </div>
 
             <!-- TOMBOL KANAN -->
             <button class="gallery-arrow next"
-                type="button"
-                onclick="document.getElementById('galleryScroll').scrollBy({left: 282, behavior: 'smooth'})">
-                ›
+               type="button"
+               onclick="document.getElementById('galleryScroll').scrollBy({left: 282, behavior: 'smooth'})">
+               ›
             </button>
 
-        </div>
+      </div>
 
-        <div class="text-center mt-3">
+      <div class="text-center mt-3">
             <small style="color: #999;">
-                <i class="fas fa-arrows-left-right me-1"></i>
-                Klik tombol panah atau geser untuk melihat foto lainnya
+               <i class="fas fa-arrows-left-right me-1"></i>
+               Klik tombol panah atau geser untuk melihat foto lainnya
             </small>
-        </div>
+      </div>
 
-    </div>
+   </div>
 </section>
 
 
 
 <section id="menu">
-    <div class="container">
+   <div class="container">
 
-        <div class="text-center mb-5" data-aos="fade-up">
+      <div class="text-center mb-5" data-aos="fade-up">
             <h2 class="stitle"> Daftar <span>Menu</span></h2>
             <div class="sline"></div>
-        </div>
+      </div>
 
-        {{-- Filter kategori otomatis --}}
-        <div class="text-center mb-4" data-aos="fade-up">
+      {{-- Filter kategori otomatis --}}
+      <div class="text-center mb-4" data-aos="fade-up">
             <button class="filtbtn active" data-f="all">Semua</button>
 
             @foreach ($produks->pluck('kategori')->filter()->unique('id_kategori') as $kategori)
-                <button class="filtbtn"
-                    data-f="kategori-{{ $kategori->id_kategori }}">
-                    {{ $kategori->nama_kategori }}
-                </button>
+               <button class="filtbtn"
+                  data-f="kategori-{{ $kategori->id_kategori }}">
+                  {{ $kategori->nama_kategori }}
+               </button>
             @endforeach
-        </div>
+      </div>
 
-        {{-- Daftar produk --}}
-        <div class="row g-4" id="mgrid">
+      {{-- Daftar produk --}}
+      <div class="row g-4" id="mgrid">
 
             @forelse ($produks as $produk)
-                <div class="col-sm-6 col-lg-4 mwrap"
-                    data-c="kategori-{{ $produk->id_kategori }}"
-                    data-aos="fade-up">
+               <div class="col-sm-6 col-lg-4 mwrap"
+                  data-c="kategori-{{ $produk->id_kategori }}"
+                  data-aos="fade-up">
 
-                    <div class="mcard"
+                  <div class="mcard"
                         data-img="{{ $produk->gambar ? asset('storage/' . $produk->gambar) : '' }}"
                         data-title="{{ $produk->nama_produk }}"
                         data-cat="{{ $produk->kategori->nama_kategori ?? 'Tanpa Kategori' }}"
@@ -661,81 +661,67 @@
          HISTORY � FIX 8 (alternating left/right text)
          ============================================================ -->
       <section id="history">
-         <div class="container">
-            <div class="text-center mb-5" data-aos="fade-up">
-               <span class="slbl">Our Journey</span>
-               <h2 class="stitle">A History of <span>Restaurant</span></h2>
-               <div class="sline"></div>
-               <p class="sdesc mx-auto" style="max-width:480px;">From humble beginnings to the city's most beloved restaurant - every chapter written with passion.</p>
+   <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+         <span class="slbl">Perjalanan Kami</span>
+         <h2 class="stitle">Sejarah <span>Qonita Food Store</span></h2>
+         <div class="sline"></div>
+         <p class="sdesc mx-auto" style="max-width:480px;">Dari bekal rumahan hingga menjadi bagian dari keseharian warga Purwakarta - setiap langkah diracik dengan sepenuh hati.</p>
+      </div>
+      <div class="timeline" data-aos="fade-up">
+         <!-- ITEM 1 (ODD - text on LEFT) -->
+         <div class="tli">
+            <div class="tl-left">
+               <div class="tlyear">Awal Mula</div>
+               <h5>Bekal Anak &amp; Peluang di Purwakarta</h5>
+               <p>Tidak sengaja iseng membuat bekal untuk anak. Setelah sempat jualan produk lain yang kurang laku, muncul gagasan melihat peluang pasar sekaligus menjadi pelopor pabrik dan distributor dimsum di Purwakarta.</p>
             </div>
-            <div class="timeline" data-aos="fade-up">
-               <!-- ODD ? text on LEFT -->
-               <div class="tli">
-                  <div class="tl-left">
-                     <div class="tlyear">2012</div>
-                     <h5>Evolution of Restaurants</h5>
-                     <p>Sarab opens its first 20-seat diner on Flavor Street. Within 3 months, lines stretch around the block every evening as word of our food spreads.</p>
-                  </div>
-                  <div class="tl-center">
-                     <div class="tldot"></div>
-                  </div>
-                  <div class="tl-right">
-                     <div class="tlyear">2012</div>
-                     <h5>Evolution of Restaurants</h5>
-                     <p>Sarab opens its first 20-seat diner on Flavor Street. Within 3 months, lines stretch around the block every evening as word of our food spreads.</p>
-                  </div>
-               </div>
-               <!-- EVEN ? text on RIGHT -->
-               <div class="tli">
-                  <div class="tl-left">
-                     <div class="tlyear">2015</div>
-                     <h5>Fine Dining &amp; The Concept</h5>
-                     <p>Expanding the vision - we introduced our signature tasting menu and hired our first Michelin-trained chef, elevating our craft to remarkable new heights.</p>
-                  </div>
-                  <div class="tl-center">
-                     <div class="tldot"></div>
-                  </div>
-                  <div class="tl-right">
-                     <div class="tlyear">2015</div>
-                     <h5>Fine Dining &amp; The Concept</h5>
-                     <p>Expanding the vision - we introduced our signature tasting menu and hired our first Michelin-trained chef, elevating our craft to remarkable new heights.</p>
-                  </div>
-               </div>
-               <!-- ODD ? text on LEFT -->
-               <div class="tli">
-                  <div class="tl-left">
-                     <div class="tlyear">2019</div>
-                     <h5>Modern Fast Food Origins</h5>
-                     <p>Launched our signature fast-food line, merging gourmet quality with speed and convenience. Within 6 months we won 3 prestigious culinary awards nationally.</p>
-                  </div>
-                  <div class="tl-center">
-                     <div class="tldot"></div>
-                  </div>
-                  <div class="tl-right">
-                     <div class="tlyear">2019</div>
-                     <h5>Modern Fast Food Origins</h5>
-                     <p>Launched our signature fast-food line, merging gourmet quality with speed and convenience. Within 6 months we won 3 prestigious culinary awards nationally.</p>
-                  </div>
-               </div>
-               <!-- EVEN ? text on RIGHT -->
-               <div class="tli">
-                  <div class="tl-left">
-                     <div class="tlyear">2026</div>
-                     <h5>National Expansion</h5>
-                     <p>Now operating in 8 cities across the US with an online delivery platform handling 10,000+ orders weekly - and growing every single day.</p>
-                  </div>
-                  <div class="tl-center">
-                     <div class="tldot"></div>
-                  </div>
-                  <div class="tl-right">
-                     <div class="tlyear">2026</div>
-                     <h5>National Expansion</h5>
-                     <p>Now operating in 8 cities across the US with an online delivery platform handling 10,000+ orders weekly - and growing every single day.</p>
-                  </div>
-               </div>
+            <div class="tl-center">
+               <div class="tldot"></div>
+            </div>
+            <div class="tl-right">
+               <div class="tlyear">Awal Mula</div>
+               <h5>Bekal Anak &amp; Peluang di Purwakarta</h5>
+               <p>Tidak sengaja iseng membuat bekal untuk anak. Setelah sempat jualan produk lain yang kurang laku, muncul gagasan melihat peluang pasar sekaligus menjadi pelopor pabrik dan distributor dimsum di Purwakarta.</p>
             </div>
          </div>
-      </section>
+
+         <!-- ITEM 2 (EVEN - text on RIGHT) -->
+         <div class="tli">
+            <div class="tl-left">
+               <div class="tlyear">Mulai Jualan</div>
+               <h5>Dari Instagram hingga Tim Berkembang</h5>
+               <p>Awalnya berjualan lewat Instagram, lalu meluas ke sponsor dan talent. Bermula dari 1 karyawan, seiring meningkatnya pesanan tim terus bertambah hingga berkembang seperti sekarang.</p>
+            </div>
+            <div class="tl-center">
+               <div class="tldot"></div>
+            </div>
+            <div class="tl-right">
+               <div class="tlyear">Mulai Jualan</div>
+               <h5>Dari Instagram hingga Tim Berkembang</h5>
+               <p>Awalnya berjualan lewat Instagram, lalu meluas ke sponsor dan talent. Bermula dari 1 karyawan, seiring meningkatnya pesanan tim terus bertambah hingga berkembang seperti sekarang.</p>
+            </div>
+         </div>
+
+         <!-- ITEM 3 (ODD - text on LEFT) -->
+         <div class="tli">
+            <div class="tl-left">
+               <div class="tlyear">Tips &amp; Trik</div>
+               <h5>Kelezatan Rasa &amp; Relasi Organisasi</h5>
+               <p>Penjualan terus tumbuh berkat kelezatan dalam setiap proses pembuatan serta memperluas relasi dengan berbagai organisasi, termasuk organisasi di kampus dan komunitas.</p>
+            </div>
+            <div class="tl-center">
+               <div class="tldot"></div>
+            </div>
+            <div class="tl-right">
+               <div class="tlyear">Tips &amp; Trik</div>
+               <h5>Kelezatan Rasa &amp; Relasi Organisasi</h5>
+               <p>Penjualan terus tumbuh berkat kelezatan dalam setiap proses pembuatan serta memperluas relasi dengan berbagai organisasi, termasuk organisasi di kampus dan komunitas.</p>
+            </div>
+         </div>
+      </div>
+   </div>
+</section>
 	  
 	  
       <!-- CHEFS -->
