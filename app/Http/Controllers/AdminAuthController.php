@@ -39,7 +39,7 @@ class AdminAuthController extends Controller
 
             $namaAdmin = $admin->nama_admin ?? $admin->nama ?? 'Admin';
 
-            session([
+            $request->session()->put([
                 'admin_id'     => $admin->id_admin ?? $admin->id,
                 'nama_admin'   => $namaAdmin,
                 'admin_name'   => $namaAdmin,
@@ -67,7 +67,7 @@ class AdminAuthController extends Controller
             $request->session()->regenerate();
             $request->session()->forget(['admin_id', 'nama_admin', 'admin_name', 'admin_gambar']);
 
-            session([
+            $request->session()->put([
                 'pelanggan_id'   => $pelanggan->id_pelanggan ?? $pelanggan->id,
                 'nama_pelanggan' => $pelanggan->nama_pelanggan ?? $pelanggan->nama ?? 'Pelanggan',
                 'username'       => $pelanggan->username ?? null,
