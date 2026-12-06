@@ -19,6 +19,7 @@ use App\Http\Controllers\Pelanggan\PelangganProfileController;
 
 use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\GoogleController;   
+use App\Http\Controllers\Admin\GaleriController;
 
 Route::get('/admin/produk', [ProdukController::class, 'index'])
     ->name('admin.produk.index');
@@ -46,7 +47,16 @@ Route::get('/', function () {
     $produks = \App\Models\Produk::with(['kategori', 'cabangs'])
         ->get();
 
-    return view('pelanggan.layout.landing_page', compact('cabangs', 'produks'));
+    $galeris = \App\Models\Galeri::where('status', true)
+        ->orderBy('urutan')
+        ->orderBy('id_galeri')
+        ->get();
+
+    return view('pelanggan.layout.landing_page', compact(
+        'cabangs',
+        'produks',
+        'galeris'
+    ));
 })->name('home');
 
 
@@ -181,6 +191,17 @@ Route::middleware(AdminAuth::class)->group(function () {
         Route::get('/{id_cabang}/edit', [CabangController::class, 'edit'])->name('edit');
         Route::put('/{id_cabang}', [CabangController::class, 'update'])->name('update');
         Route::delete('/{id_cabang}', [CabangController::class, 'destroy'])->name('destroy');
+    });
+
+   
+    // Kelola Galeri
+    Route::prefix('admin/galeri')->name('admin.galeri.')->controller(GaleriController::class)->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/create', 'create')->name('create');
+        Route::post('/', 'store')->name('store');
+        Route::get('/{id_galeri}/edit', 'edit')->name('edit');
+        Route::put('/{id_galeri}', 'update')->name('update');
+        Route::delete('/{id_galeri}', 'destroy')->name('destroy');
     });
 
     // Profil Admin
