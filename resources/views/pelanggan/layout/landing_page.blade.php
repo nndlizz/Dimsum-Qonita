@@ -124,7 +124,6 @@
          </div>
       </div>
      
-
 <!-- GALLERY KEGIATAN -->
 <section id="category" style="background-color: #FFF4E5; padding: 70px 0;">
 
@@ -247,7 +246,7 @@
         }
     </style>
 
-   <!-- Gallery -->
+    <!-- Gallery -->
     <div class="container">
 
         <div class="text-center mb-5">
@@ -274,166 +273,62 @@
                 ‹
             </button>
 
-            <!-- DAFTAR FOTO -->
+            <!-- DAFTAR FOTO DARI DATABASE -->
             <div class="gallery-wrapper" id="galleryScroll">
 
-                <!-- FOTO 1 -->
-                <div class="gallery-card">
-                    <img src="{{ asset('uploads/gallery/collab1.jpeg') }}"
-                         alt="Kegiatan bazar Dimsum Qonita">
+                @forelse ($galeris as $index => $galeri)
 
-                    <div class="gallery-content">
-                        <div class="gallery-number">KEGIATAN 01</div>
-                        <h5>Partisipasi Acara</h5>
-                        <p>
-                            Partisipasi Qonita Food Store dalam kegiatan
-                            dengan menjadi sponsor dan membuka stan penjualan di Event Kampus UPI Purwakarta
-                        </p>
+                    <div class="gallery-card">
+
+                        <img
+                            src="{{ str_starts_with($galeri->foto, 'uploads/')
+                                ? asset($galeri->foto)
+                                : asset('storage/' . $galeri->foto) }}"
+                            alt="{{ $galeri->judul }}"
+                        >
+
+                        <div class="gallery-content">
+
+                            <div class="gallery-number">
+                                {{ strtoupper($galeri->kategori ?? 'KEGIATAN') }}
+                                {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}
+                            </div>
+
+                            <h5>{{ $galeri->judul }}</h5>
+
+                            <p>{{ $galeri->deskripsi }}</p>
+
+                        </div>
+
                     </div>
-                </div>
 
-                <!-- FOTO 2 -->
-                <div class="gallery-card">
-                    <img src="{{ asset('uploads/gallery/collab2.jpeg') }}"
-                         alt="Stan penjualan Dimsum Qonita">
+                @empty
 
-                    <div class="gallery-content">
-                        <div class="gallery-number">KEGIATAN 02</div>
-                        <h5>Kegiatan Bazar</h5>
-                        <p>
-                           Keikutsertaan Qonita Food Store dalam kegiatan
-                            bazar melalui pembukaan stan makanan disalah satu Sekolah di Purwakarta.
+                    <div class="text-center w-100 py-4">
+                        <p>Belum ada foto galeri yang tersedia.</p>
                     </div>
-                </div>
 
-                <!-- FOTO 3 -->
-                <div class="gallery-card">
-                    <img src="{{ asset('uploads/gallery/collab3.jpeg') }}"
-                         alt="Partisipasi acara Dimsum Qonita">
-
-                    <div class="gallery-content">
-                        <div class="gallery-number">KEGIATAN 03</div>
-                        <h5>Stan Penjualan</h5>
-                        <p>
-                            Kegiatan penjualan produk Qonita Food Store
-                            di area acara indoor dengan berbagai pilihan menu.
-                        </p>
-                        </p>
-                    </div>
-                </div>
-
-                <!-- FOTO 4 -->
-                <div class="gallery-card">
-                    <img src="{{ asset('uploads/gallery/collab4.jpeg') }}"
-                         alt="Aktivitas penjualan Dimsum Qonita">
-
-                    <div class="gallery-content">
-                        <div class="gallery-number">KEGIATAN 04</div>
-                        <h5>Aktivitas Penjualan</h5>
-                        <p>
-                            Aktivitas tim dalam melayani pelanggan
-                            dan memperkenalkan produk Qonita Food Store.
-                        </p>
-                    </div>
-                </div>
-                <!-- FOTO 5 -->
-                <div class="gallery-card">
-                    <img src="{{ asset('uploads/gallery/produksi1.jpeg') }}"
-                         alt="Partisipasi acara Dimsum Qonita">
-
-                    <div class="gallery-content">
-                        <div class="gallery-number">KEGIATAN 05</div>
-                        <h5>Proses Pencetakan Dimsum</h5>
-                        <p>
-                           Proses pencetakan dimsum yang dilakukan oleh Tim atau Pekerja.
-                        </p>
-                  </div>
-               </div>
-               <!-- FOTO 6 -->
-               <div class="gallery-card">
-                  <img src="{{ asset('uploads/gallery/produksi2.jpeg') }}"
-                        alt="Partisipasi acara Dimsum Qonita">
-
-                  <div class="gallery-content">
-                        <div class="gallery-number">KEGIATAN 06</div>
-                        <h5>Pemotongan Toping</h5>
-                        <p>
-                           Proses pemotongan untuk toping dibagian atas dimsum yang dilakukan oleh Pekerja.
-                        </p>
-                  </div>
-               </div>
-               <!-- FOTO 7 -->
-               <div class="gallery-card">
-                  <img src="{{ asset('uploads/gallery/review1.jpeg') }}"
-                        alt="Partisipasi acara Dimsum Qonita">
-
-                  <div class="gallery-content">
-                        <div class="gallery-number">KEGIATAN 07</div>
-                        <h5>Review Menu</h5>
-                        <p>
-                           Review yang dilakukan oleh salah satu Selegram di Purwakarta "Mas Blangkon" yang mereview menu andalan dan semua jenis dimsum yang diproduksi oleh Qonita Food Store.
-                        </p>
-                  </div>
-               </div>
-               <!-- FOTO 8 -->
-               <div class="gallery-card">
-                  <img src="{{ asset('uploads/gallery/review2.jpeg') }}"
-                        alt="Partisipasi acara Dimsum Qonita">
-
-                  <div class="gallery-content">
-                        <div class="gallery-number">KEGIATAN 08</div>
-                        <h5>Review Menu</h5>
-                        <p>
-                           Review yang dilakukan oleh salah satu Selegram sekaligus Food Vlogger di Purwakarta "Mila" yang mereview menu andalan dan semua jenis dimsum yang diproduksi oleh Qonita Food Store.
-                        </p>
-                  </div>
-               </div>
-               <!-- FOTO 9 -->
-               <div class="gallery-card">
-                  <img src="{{ asset('uploads/gallery/bestproduk.jpeg') }}"
-                        alt="Partisipasi acara Dimsum Qonita">
-
-                  <div class="gallery-content">
-                        <div class="gallery-number">KEGIATAN 09</div>
-                        <h5>Best Produk</h5>
-                        <p>
-                           Menu andalan atau Menu favorit yang banyak diminati oleh konsumen Qonita Food Store.
-                        </p>
-                  </div>
-               </div>
-               <!-- FOTO 10 -->
-               <div class="gallery-card">
-                  <img src="{{ asset('uploads/gallery/berbagi.jpeg') }}"
-                        alt="Partisipasi acara Dimsum Qonita">
-
-                  <div class="gallery-content">
-                        <div class="gallery-number">KEGIATAN 10</div>
-                        <h5>Berbagi Dimsum Qonita</h5>
-                        <p>
-                           Kegiatan berbagi dimsum gratis yang dilakukan oleh Qonita Food Store pada Bulan Ramadhan. 
-                        </p>
-                  </div>
-               </div>
+                @endforelse
 
             </div>
 
             <!-- TOMBOL KANAN -->
             <button class="gallery-arrow next"
-               type="button"
-               onclick="document.getElementById('galleryScroll').scrollBy({left: 282, behavior: 'smooth'})">
-               ›
+                type="button"
+                onclick="document.getElementById('galleryScroll').scrollBy({left: 282, behavior: 'smooth'})">
+                ›
             </button>
 
-      </div>
+        </div>
 
-      <div class="text-center mt-3">
+        <div class="text-center mt-3">
             <small style="color: #999;">
-               <i class="fas fa-arrows-left-right me-1"></i>
-               Klik tombol panah atau geser untuk melihat foto lainnya
+                <i class="fas fa-arrows-left-right me-1"></i>
+                Klik tombol panah atau geser untuk melihat foto lainnya
             </small>
-      </div>
+        </div>
 
-   </div>
+    </div>
 </section>
 
 

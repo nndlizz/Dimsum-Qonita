@@ -67,6 +67,18 @@
                     </a>
                 </li>
 
+               <li class="sidebar-menu-item">
+    <a
+        href="{{ route('admin.galeri.index') }}"
+        class="sidebar-menu-link {{ request()->is('admin/galeri*') ? 'active' : '' }}"
+        id="menu-kelola-galeri"
+        title="Kelola Galeri"
+    >
+        <i class="bi bi-images"></i>
+        <span>Galeri Qonita</span>
+    </a>
+</li>
+
                 <li class="sidebar-menu-item">
                     <a
                         href="{{ url('/admin/kelolasponsor') }}"
