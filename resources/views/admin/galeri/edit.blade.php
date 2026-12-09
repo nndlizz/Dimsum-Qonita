@@ -1,35 +1,44 @@
-@extends ('admin.layout')
-
-@section('content')
-
 
 @extends('admin.layout')
 
 @section('content')
-<div class="container-fluid py-4">
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <div>
-            <h4 class="fw-bold mb-1">Edit Galeri</h4>
-            <p class="text-muted mb-0">Perbarui informasi foto galeri Qonita Food Store.</p>
-        </div>
-
-        <a href="{{ route('admin.galeri.index') }}" class="btn btn-outline-secondary">
-            <i class="bi bi-arrow-left me-1"></i> Kembali
-        </a>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="h3 mb-1 text-gray-800">Edit Galeri</h3>
+        <p class="text-muted small mb-0">
+            Perbarui informasi foto galeri Qonita Food Store.
+        </p>
     </div>
 
-    <div class="card border-0 shadow-sm">
+    <a href="{{ route('admin.galeri.index') }}"
+       class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i> Kembali
+    </a>
+</div>
+
+<div class="page-content">
+
+    <div class="card shadow mb-4 border-0">
+
+        <div class="card-header py-3 bg-white">
+            <h4 class="m-0 font-weight-bold" style="color: #800000;">
+                Form Edit Galeri
+            </h4>
+        </div>
+
         <div class="card-body p-4">
 
             <form action="{{ route('admin.galeri.update', $galeri->id_galeri) }}"
                   method="POST"
                   enctype="multipart/form-data">
+
                 @csrf
                 @method('PUT')
 
                 <div class="row">
 
+                    {{-- Form Informasi --}}
                     <div class="col-md-8">
 
                         {{-- Judul --}}
@@ -41,20 +50,26 @@
                             <input type="text"
                                    name="judul"
                                    class="form-control @error('judul') is-invalid @enderror"
+                                   placeholder="Masukkan judul galeri"
                                    value="{{ old('judul', $galeri->judul) }}"
                                    required>
 
                             @error('judul')
-                                <div class="invalid-feedback">{{ $message }}</div>
+                                <div class="invalid-feedback">
+                                    {{ $message }}
+                                </div>
                             @enderror
                         </div>
 
                         {{-- Kategori --}}
                         <div class="mb-3">
-                            <label class="form-label fw-semibold">Kategori</label>
+                            <label class="form-label fw-semibold">
+                                Kategori
+                            </label>
 
                             <select name="kategori"
                                     class="form-select @error('kategori') is-invalid @enderror">
+
                                 <option value="">Pilih kategori</option>
 
                                 @foreach(['Produksi', 'Produk', 'Kegiatan', 'Kolaborasi', 'Testimoni', 'Lainnya'] as $kategori)
@@ -63,29 +78,39 @@
                                         {{ $kategori }}
                                     </option>
                                 @endforeach
+
                             </select>
 
                             @error('kategori')
-                                <div class="invalid-feedback">{{ $message }}</div>
+                                <div class="invalid-feedback">
+                                    {{ $message }}
+                                </div>
                             @enderror
                         </div>
 
                         {{-- Deskripsi --}}
                         <div class="mb-3">
-                            <label class="form-label fw-semibold">Deskripsi</label>
+                            <label class="form-label fw-semibold">
+                                Deskripsi
+                            </label>
 
                             <textarea name="deskripsi"
                                       class="form-control @error('deskripsi') is-invalid @enderror"
-                                      rows="4">{{ old('deskripsi', $galeri->deskripsi) }}</textarea>
+                                      rows="4"
+                                      placeholder="Masukkan deskripsi galeri">{{ old('deskripsi', $galeri->deskripsi) }}</textarea>
 
                             @error('deskripsi')
-                                <div class="invalid-feedback">{{ $message }}</div>
+                                <div class="invalid-feedback">
+                                    {{ $message }}
+                                </div>
                             @enderror
                         </div>
 
-                        {{-- Ganti Foto --}}
+                        {{-- Foto --}}
                         <div class="mb-3">
-                            <label class="form-label fw-semibold">Ganti Foto</label>
+                            <label class="form-label fw-semibold">
+                                Ganti Foto
+                            </label>
 
                             <input type="file"
                                    name="foto"
@@ -94,67 +119,115 @@
                                    accept="image/jpeg,image/png,image/webp">
 
                             <small class="text-muted">
-                                Kosongkan jika tidak ingin mengganti foto. Format JPG, JPEG, PNG, atau WEBP. Maksimal 2 MB.
+                                Kosongkan jika tidak ingin mengganti foto.
+                                Format JPG, JPEG, PNG, atau WEBP. Maksimal 2 MB.
                             </small>
 
                             @error('foto')
-                                <div class="invalid-feedback">{{ $message }}</div>
+                                <div class="invalid-feedback">
+                                    {{ $message }}
+                                </div>
                             @enderror
                         </div>
 
                         {{-- Urutan --}}
                         <div class="mb-3">
-                            <label class="form-label fw-semibold">Urutan Tampilan</label>
+                            <label class="form-label fw-semibold">
+                                Urutan Tampilan
+                            </label>
 
                             <input type="number"
                                    name="urutan"
-                                   class="form-control"
+                                   class="form-control @error('urutan') is-invalid @enderror"
                                    min="0"
                                    value="{{ old('urutan', $galeri->urutan) }}">
+
+                            @error('urutan')
+                                <div class="invalid-feedback">
+                                    {{ $message }}
+                                </div>
+                            @enderror
                         </div>
 
                         {{-- Status --}}
-                        <div class="form-check form-switch mb-4">
-                            <input class="form-check-input"
-                                   type="checkbox"
-                                   name="status"
-                                   value="1"
-                                   id="status"
-                                   {{ old('status', $galeri->status) ? 'checked' : '' }}>
+                        <div class="mb-4">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input"
+                                       type="checkbox"
+                                       name="status"
+                                       value="1"
+                                       id="status"
+                                       {{ old('status', $galeri->status) ? 'checked' : '' }}>
 
-                            <label class="form-check-label" for="status">
-                                Aktifkan galeri
-                            </label>
+                                <label class="form-check-label fw-semibold"
+                                       for="status">
+                                    Aktifkan galeri
+                                </label>
+                            </div>
+
+                            <small class="text-muted">
+                                Galeri aktif dapat ditampilkan pada halaman pelanggan.
+                            </small>
                         </div>
 
+                        {{-- Tombol --}}
                         <div class="d-flex gap-2">
-                            <button type="submit" class="btn btn-primary">
-                                <i class="bi bi-save me-1"></i> Simpan Perubahan
+
+                            <button type="submit"
+                                    class="btn text-white"
+                                    style="background-color: #800000; border-color: #800000;">
+                                <i class="bi bi-save me-1"></i>
+                                Simpan Perubahan
                             </button>
 
-                            <a href="{{ route('admin.galeri.index') }}" class="btn btn-light">
+                            <a href="{{ route('admin.galeri.index') }}"
+                               class="btn btn-light border">
                                 Batal
                             </a>
+
                         </div>
 
                     </div>
 
-                    {{-- Preview --}}
+                    {{-- Preview Foto --}}
                     <div class="col-md-4">
-                        <label class="form-label fw-semibold">Preview Foto</label>
 
-                        <div class="border rounded p-2 text-center">
+                        <label class="form-label fw-semibold">
+                            Preview Foto
+                        </label>
 
-                            <img id="preview-foto"
-                                 src="{{ \Illuminate\Support\Str::startsWith($galeri->foto, 'uploads/') ? asset($galeri->foto) : asset('storage/' . $galeri->foto) }}"
-                                 alt="{{ $galeri->judul }}"
-                                 style="width: 100%; height: 220px; object-fit: contain;">
+                        <div class="card border shadow-sm">
 
-                            <small class="text-muted d-block mt-2">
-                                Foto saat ini
-                            </small>
+                            <div class="card-body text-center">
+
+                                <img id="preview-foto"
+                                     src="{{ \Illuminate\Support\Str::startsWith($galeri->foto, 'uploads/') ? asset($galeri->foto) : asset('storage/' . $galeri->foto) }}"
+                                     alt="{{ $galeri->judul }}"
+                                     class="img-fluid rounded"
+                                     style="width: 100%; height: 230px; object-fit: contain;"
+                                     onerror="this.onerror=null; this.src='{{ asset('template_admin/assets/images/avatar.png') }}';">
+
+                                <div class="mt-3">
+                                    <span class="text-muted small">
+                                        Foto Saat Ini
+                                    </span>
+
+                                    <p class="fw-semibold mb-0">
+                                        {{ $galeri->judul }}
+                                    </p>
+                                </div>
+
+                                <hr>
+
+                                <small class="text-muted">
+                                    Foto akan berubah setelah kamu memilih
+                                    gambar baru.
+                                </small>
+
+                            </div>
 
                         </div>
+
                     </div>
 
                 </div>
@@ -165,20 +238,32 @@
     </div>
 
 </div>
-@endsection
 
-@section('scripts')
+{{-- Preview Foto --}}
 <script>
-document.getElementById('foto').addEventListener('change', function (event) {
-    const file = event.target.files[0];
+document.addEventListener('DOMContentLoaded', function () {
+
+    const inputFoto = document.getElementById('foto');
     const preview = document.getElementById('preview-foto');
 
-    if (file) {
-        preview.src = URL.createObjectURL(file);
-    }
+    inputFoto.addEventListener('change', function (event) {
+
+        const file = event.target.files[0];
+
+        if (file) {
+
+            if (!file.type.startsWith('image/')) {
+                alert('File harus berupa gambar!');
+                inputFoto.value = '';
+                return;
+            }
+
+            preview.src = URL.createObjectURL(file);
+        }
+
+    });
+
 });
 </script>
-@endsection
-
 
 @endsection
