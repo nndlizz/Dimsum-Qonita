@@ -420,7 +420,7 @@
                             </div>
 
                            <div class="mfoot mt-3 d-flex justify-content-center">
-                              <a href="https://wa.me/6283899889808?text={{ urlencode('Halo Go Dimsum, saya ingin memesan ' . $produk->nama_produk) }}"
+                              <a href="https://wa.me/62895320322726?text={{ urlencode('Halo Go Dimsum, saya ingin memesan ' . $produk->nama_produk) }}"
                                  target="_blank"
                                  rel="noopener noreferrer"
                                  class="btn-red">
@@ -974,4 +974,38 @@
             </div>
          </div>
       </section> -->
+
+      <script>
+document.addEventListener('DOMContentLoaded', function () {
+    const filterButtons = document.querySelectorAll('.filtbtn');
+    const products = document.querySelectorAll('.mwrap');
+
+    filterButtons.forEach(button => {
+        button.addEventListener('click', function () {
+            const selectedCategory = this.dataset.f;
+
+            // Mengubah tombol aktif
+            filterButtons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            this.classList.add('active');
+
+            // Memfilter produk berdasarkan kategori
+            products.forEach(product => {
+                const productCategory = product.dataset.c;
+
+                if (
+                    selectedCategory === 'all' ||
+                    productCategory === selectedCategory
+                ) {
+                    product.style.display = '';
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+        });
+    });
+});
+</script>
 @endsection
