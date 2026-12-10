@@ -5,11 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Go Dimsum - Admin Dashboard</title>
+    <title>Qonita Food Store - Admin</title>
     <meta name="description" content="Go Dimsum Admin Dashboard">
 
     <!-- Favicon -->
-    <link rel="icon" href="{{ asset('template_admin/assets/images/favicon.ico') }}">
+    <link rel="icon" type="image/png" href="{{ asset('template_admin/assets/images/logo.png') }}">
 
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="{{ asset('template_admin/assets/libs/bootstrap/css/bootstrap.min.css') }}">
@@ -67,17 +67,17 @@
     <script src="{{ asset('template_admin/assets/js/dashboard.js') }}"></script>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded'), function () {
             const sidebar = document.getElementById('sidebar');
             const desktopToggle = document.getElementById('desktop-sidebar-toggle');
             const mobileToggle = document.getElementById('sidebar-toggle');
 
-            if (!sidebar) return;
+            if (!sidebar) return;}
 
             // Toggle sidebar desktop
     <!-- Sidebar Toggle -->
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded'), function () {
 
             const sidebar = document.getElementById('sidebar');
             const desktopToggle = document.getElementById('desktop-sidebar-toggle');
@@ -101,7 +101,7 @@
                     document.body.classList.toggle('sidebar-mobile-open');
                 });
             }
-        });
+        };
     </script>
 
     @stack('scripts')

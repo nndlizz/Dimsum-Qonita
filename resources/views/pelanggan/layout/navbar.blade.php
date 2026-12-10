@@ -53,7 +53,7 @@
             <a class="nav-link" href="{{ url('/#menu') }}">Menu</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" href="{{ url('/#jam-operasional') }}">Jam Operasional</a>
+            <a class="nav-link" href="{{ url('/#history') }}">Sejarah</a>
         </li>
         <li class="nav-item">
             <a class="nav-link" href="{{ url('/#lokasi') }}">Lokasi</a>
