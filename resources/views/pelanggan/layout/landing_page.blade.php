@@ -371,7 +371,7 @@
                             </div>
 
                            <div class="mfoot mt-3 d-flex justify-content-center">
-                              <a href="https://wa.me/62895320322726?text={{ urlencode('Halo Go Dimsum, saya ingin memesan ' . $produk->nama_produk) }}"
+                              <a href="https://wa.me/62895320322726?text={{ urlencode('Halo Admin, saya ingin memesan ' . $produk->nama_produk) }}"
                                  target="_blank"
                                  rel="noopener noreferrer"
                                  class="btn-red">
@@ -395,13 +395,13 @@
 
         </div>
 
-        <div class="text-center mt-5">
-            <a href="#" class="btn-red">
-                <i class="fas fa-th-large"></i>
-                View Full Menu
-            </a>
-        </div>
-
+<div class="text-center mt-5">
+    <a href="#menu" class="btn-red"
+       onclick="document.querySelector('.filtbtn[data-f=all]').click()">
+        <i class="fas fa-th-large"></i>
+        Lihat Semua Menu
+    </a>
+</div>
     </div>
 </section>
 	  
