@@ -129,7 +129,7 @@
                                                     'selesai'
                                                 ] as $status)
                                                     <option value="{{ $status }}"
-                                                        @selected($pengajuan->status === $status)>
+                                                        {{ $pengajuan->status === $status ? 'selected' : '' }}>
                                                         {{ ucfirst($status) }}
                                                     </option>
                                                 @endforeach
@@ -178,6 +178,11 @@
 @endsection
 
 @section('scripts')
+<div id="flash-data"
+     data-success="{{ session('success') }}"
+     data-errors="{{ $errors->any() ? implode('<br>', $errors->all()) : '' }}">
+</div>
+
 <script>
     // Alert ketika form status disimpan
     document.querySelectorAll('.form-status').forEach(form => {
@@ -230,24 +235,26 @@
         });
     });
 
+    const flashData = document.getElementById('flash-data');
+
     // Alert sukses setelah redirect
-    @if(session('success'))
+    if (flashData && flashData.dataset.success) {
         Swal.fire({
             title: 'Berhasil!',
-            text: @json(session('success')),
+            text: flashData.dataset.success,
             icon: 'success',
             confirmButtonText: 'OK'
         });
-    @endif
+    }
 
     // Alert error validasi
-    @if($errors->any())
+    if (flashData && flashData.dataset.errors) {
         Swal.fire({
             title: 'Terjadi Kesalahan!',
-            html: `{!! implode('<br>', $errors->all()) !!}`,
+            html: flashData.dataset.errors,
             icon: 'error',
             confirmButtonText: 'OK'
         });
-    @endif
+    }
 </script>
 @endsection
