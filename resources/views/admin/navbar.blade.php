@@ -307,13 +307,13 @@ function confirmLogout() {
 
     if (typeof Swal !== 'undefined') {
         Swal.fire({
-            title: 'Yakin ingin logout?',
-            text: 'Kamu harus login kembali untuk mengakses halaman admin.',
+            title: 'Yakin ingin Keluar?',
+            text: 'Kamu harus Masuk kembali untuk mengakses halaman admin.',
             icon: 'warning',
             showCancelButton: true,
             confirmButtonColor: '#dc3545',
             cancelButtonColor: '#6c757d',
-            confirmButtonText: 'Ya, logout',
+            confirmButtonText: 'Ya, Keluar',
             cancelButtonText: 'Batal',
             reverseButtons: true
         }).then((result) => {
@@ -321,7 +321,7 @@ function confirmLogout() {
                 form.submit();
             }
         });
-    } else if (form && confirm('Yakin ingin logout?')) {
+    } else if (form && confirm('Yakin ingin Keluar?')) {
         form.submit();
     }
 }
