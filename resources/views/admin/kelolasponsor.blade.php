@@ -152,7 +152,7 @@
                                             >{{ $pengajuan->catatan_admin }}</textarea>
                                         </div>
 
-                                        <button type="submit" class="btn btn-primary btn-sm">
+                                        <button type="submit" class="btn btn-simpan-sponsor btn-sm">
                                             Simpan Perubahan
                                         </button>
                                     </form>
@@ -184,6 +184,11 @@
 </div>
 
 <script>
+    const swalRedClass = {
+        confirmButton: 'btn swal-btn-red',
+        cancelButton: 'btn btn-secondary px-3 py-2'
+    };
+
     // Alert ketika form status disimpan
     document.querySelectorAll('.form-status').forEach(form => {
         form.addEventListener('submit', function(e) {
@@ -196,8 +201,7 @@
                 title: 'Simpan perubahan?',
                 text: 'Yakin ingin menyimpan perubahan status pengajuan ini?',
                 icon: 'question',
-                confirmButtonText: 'Ya, Simpan',
-                confirmButtonColor: '#435ebe'
+                confirmButtonText: 'Ya, Simpan'
             };
 
             // Konfirmasi khusus status selesai
@@ -206,8 +210,7 @@
                     title: 'Selesaikan pengajuan?',
                     text: `Pengajuan "${nama}" akan diselesaikan dan dipindahkan ke Riwayat Sponsor.`,
                     icon: 'success',
-                    confirmButtonText: 'Ya, Selesaikan',
-                    confirmButtonColor: '#198754'
+                    confirmButtonText: 'Ya, Selesaikan'
                 };
             }
 
@@ -217,13 +220,14 @@
                     title: 'Tolak pengajuan?',
                     text: `Pengajuan "${nama}" akan ditolak dan dipindahkan ke Riwayat Sponsor.`,
                     icon: 'warning',
-                    confirmButtonText: 'Ya, Tolak',
-                    confirmButtonColor: '#dc3545'
+                    confirmButtonText: 'Ya, Tolak'
                 };
             }
 
             Swal.fire({
                 ...config,
+                buttonsStyling: false,
+                customClass: swalRedClass,
                 showCancelButton: true,
                 cancelButtonText: 'Batal',
                 reverseButtons: true
@@ -243,7 +247,9 @@
             title: 'Berhasil!',
             text: flashData.dataset.success,
             icon: 'success',
-            confirmButtonText: 'OK'
+            confirmButtonText: 'OK',
+            buttonsStyling: false,
+            customClass: { confirmButton: 'btn swal-btn-red' }
         });
     }
 
@@ -253,7 +259,9 @@
             title: 'Terjadi Kesalahan!',
             html: flashData.dataset.errors,
             icon: 'error',
-            confirmButtonText: 'OK'
+            confirmButtonText: 'OK',
+            buttonsStyling: false,
+            customClass: { confirmButton: 'btn swal-btn-red' }
         });
     }
 </script>
