@@ -131,17 +131,17 @@
                 <li><hr class="dropdown-divider"></li>
 
                 <li>
-                    <form action="{{ route('logout') }}" method="POST">
-                        @csrf
-                        <button type="submit" class="dropdown-item nq-dd-keluar">
-                            <i class="fas fa-sign-out-alt me-2"></i>
-                            Keluar
-                        </button>
-                    </form>
-                </li>
+    <form id="logout-form" action="{{ route('logout') }}" method="POST">
+        @csrf
 
-            </ul>
-        </div>
+        <button type="button"
+                class="dropdown-item nq-dd-keluar"
+                onclick="confirmLogout()">
+            <i class="fas fa-sign-out-alt me-2"></i>
+            Keluar
+        </button>
+    </form>
+</li>
 
     @else
 
@@ -481,4 +481,31 @@
             font-size: 13px;
         }
     }
+
 </style>
+
+<script>
+function confirmLogout() {
+    const form = document.getElementById('logout-form');
+
+    if (typeof Swal !== 'undefined') {
+        Swal.fire({
+            title: 'Yakin ingin keluar?',
+            text: 'Kamu harus masuk kembali untuk mengakses akun.',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#dc3545',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'Ya, keluar',
+            cancelButtonText: 'Batal',
+            reverseButtons: true
+        }).then((result) => {
+            if (result.isConfirmed && form) {
+                form.submit();
+            }
+        });
+    } else if (form && confirm('Yakin ingin keluar?')) {
+        form.submit();
+    }
+}
+</script>
