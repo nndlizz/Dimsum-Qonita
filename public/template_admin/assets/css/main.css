@@ -159,6 +159,40 @@
     border-radius: 8px;
 }
 
+/* Tombol Simpan Perubahan & Konfirmasi Alert Kelola Sponsor */
+/* Tombol Simpan Perubahan & Konfirmasi Alert Kelola Sponsor */
+.btn-simpan-sponsor {
+    background-color: #820000 !important;
+    border-color: #820000 !important;
+    color: #fff !important;
+}
+
+.btn-simpan-sponsor:hover,
+.btn-simpan-sponsor:focus,
+.btn-simpan-sponsor:active {
+    background-color: #c31616 !important;
+    border-color: #c31616 !important;
+    color: #fff !important;
+}
+
+.swal2-actions {
+    gap: 10px !important;
+    margin-top: 1.25rem !important;
+}
+
+.swal-btn-red {
+    background-color: #820000 !important;
+    border-color: #820000 !important;
+    color: #fff !important;
+    padding: 0.45rem 1rem !important;
+}
+
+.swal-btn-red:hover {
+    background-color: #c31616 !important;
+    border-color: #c31616 !important;
+    color: #fff !important;
+}
+
 /* ---------------------------------------------------------------------
    3. Base Overrides & Typography
 --------------------------------------------------------------------- */
