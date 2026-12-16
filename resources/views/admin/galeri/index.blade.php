@@ -7,7 +7,7 @@
     <div>
         <h3 class="h3 mb-1 text-gray-800">Kelola Galeri</h3>
         <p class="text-muted small mb-0">
-            Kelola foto dan dokumentasi Qonita Food Store.
+            Kelola dokumentasi Qonita Food Store.
         </p>
     </div>
 
@@ -47,7 +47,6 @@
 
     {{-- Daftar Galeri --}}
     <div class="card shadow mb-4 border-0">
-
         <div class="card-header py-3 bg-white">
             <h4 class="m-0 font-weight-bold" style="color: #800000;">
                 Daftar Galeri
@@ -55,7 +54,6 @@
         </div>
 
         <div class="card-body">
-
             <div class="table-responsive">
                 <table class="table table-hover align-middle text-center">
 
@@ -72,9 +70,7 @@
                     </thead>
 
                     <tbody>
-
                         @forelse($galeris as $index => $galeri)
-
                             <tr>
                                 <td>
                                     {{ $galeris->firstItem() + $index }}
@@ -112,13 +108,9 @@
 
                                 <td>
                                     @if($galeri->status)
-                                        <span class="badge bg-success">
-                                            Aktif
-                                        </span>
+                                        <span class="badge bg-success">Aktif</span>
                                     @else
-                                        <span class="badge bg-danger">
-                                            Nonaktif
-                                        </span>
+                                        <span class="badge bg-danger">Nonaktif</span>
                                     @endif
                                 </td>
 
@@ -147,28 +139,22 @@
                                             </button>
 
                                         </form>
-
                                     </div>
                                 </td>
                             </tr>
 
                         @empty
-
                             <tr>
                                 <td colspan="7" class="text-center py-5">
-
                                     <i class="bi bi-images text-muted"
                                        style="font-size: 45px;"></i>
 
                                     <p class="text-muted mt-2 mb-0">
                                         Belum ada foto galeri.
                                     </p>
-
                                 </td>
                             </tr>
-
                         @endforelse
-
                     </tbody>
                 </table>
             </div>
@@ -180,10 +166,9 @@
 
         </div>
     </div>
-
 </div>
 
-{{-- SweetAlert --}}
+{{-- SweetAlert2 --}}
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <script>

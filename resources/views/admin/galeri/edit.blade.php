@@ -18,27 +18,23 @@
 </div>
 
 <div class="page-content">
-
     <div class="card shadow mb-4 border-0">
-
         <div class="card-header py-3 bg-white">
             <h4 class="m-0 font-weight-bold" style="color: #800000;">
-                Form Edit Galeri
+                Edit Galeri
             </h4>
         </div>
 
         <div class="card-body p-4">
-
             <form action="{{ route('admin.galeri.update', $galeri->id_galeri) }}"
                   method="POST"
-                  enctype="multipart/form-data">
+                  enctype="multipart/form-data"
+                  id="form-galeri">
 
                 @csrf
                 @method('PUT')
 
                 <div class="row">
-
-                    {{-- Form Informasi --}}
                     <div class="col-md-8">
 
                         {{-- Judul --}}
@@ -55,21 +51,16 @@
                                    required>
 
                             @error('judul')
-                                <div class="invalid-feedback">
-                                    {{ $message }}
-                                </div>
+                                <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
 
                         {{-- Kategori --}}
                         <div class="mb-3">
-                            <label class="form-label fw-semibold">
-                                Kategori
-                            </label>
+                            <label class="form-label fw-semibold">Kategori</label>
 
                             <select name="kategori"
                                     class="form-select @error('kategori') is-invalid @enderror">
-
                                 <option value="">Pilih kategori</option>
 
                                 @foreach(['Produksi', 'Produk', 'Kegiatan', 'Kolaborasi', 'Testimoni', 'Lainnya'] as $kategori)
@@ -78,21 +69,16 @@
                                         {{ $kategori }}
                                     </option>
                                 @endforeach
-
                             </select>
 
                             @error('kategori')
-                                <div class="invalid-feedback">
-                                    {{ $message }}
-                                </div>
+                                <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
 
                         {{-- Deskripsi --}}
                         <div class="mb-3">
-                            <label class="form-label fw-semibold">
-                                Deskripsi
-                            </label>
+                            <label class="form-label fw-semibold">Deskripsi</label>
 
                             <textarea name="deskripsi"
                                       class="form-control @error('deskripsi') is-invalid @enderror"
@@ -100,17 +86,13 @@
                                       placeholder="Masukkan deskripsi galeri">{{ old('deskripsi', $galeri->deskripsi) }}</textarea>
 
                             @error('deskripsi')
-                                <div class="invalid-feedback">
-                                    {{ $message }}
-                                </div>
+                                <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
 
                         {{-- Foto --}}
                         <div class="mb-3">
-                            <label class="form-label fw-semibold">
-                                Ganti Foto
-                            </label>
+                            <label class="form-label fw-semibold">Ganti Foto</label>
 
                             <input type="file"
                                    name="foto"
@@ -124,17 +106,13 @@
                             </small>
 
                             @error('foto')
-                                <div class="invalid-feedback">
-                                    {{ $message }}
-                                </div>
+                                <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
 
                         {{-- Urutan --}}
                         <div class="mb-3">
-                            <label class="form-label fw-semibold">
-                                Urutan Tampilan
-                            </label>
+                            <label class="form-label fw-semibold">Urutan Tampilan</label>
 
                             <input type="number"
                                    name="urutan"
@@ -143,9 +121,7 @@
                                    value="{{ old('urutan', $galeri->urutan) }}">
 
                             @error('urutan')
-                                <div class="invalid-feedback">
-                                    {{ $message }}
-                                </div>
+                                <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
 
@@ -172,7 +148,6 @@
 
                         {{-- Tombol --}}
                         <div class="d-flex gap-2">
-
                             <button type="submit"
                                     class="btn text-white"
                                     style="background-color: #800000; border-color: #800000;">
@@ -184,20 +159,15 @@
                                class="btn btn-light border">
                                 Batal
                             </a>
-
                         </div>
 
                     </div>
 
                     {{-- Preview Foto --}}
                     <div class="col-md-4">
-
-                        <label class="form-label fw-semibold">
-                            Preview Foto
-                        </label>
+                        <label class="form-label fw-semibold">Preview Foto</label>
 
                         <div class="card border shadow-sm">
-
                             <div class="card-body text-center">
 
                                 <img id="preview-foto"
@@ -225,43 +195,108 @@
                                 </small>
 
                             </div>
-
                         </div>
-
                     </div>
 
                 </div>
-
             </form>
-
         </div>
     </div>
-
 </div>
 
-{{-- Preview Foto --}}
+{{-- SweetAlert2 --}}
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+{{-- Preview dan SweetAlert --}}
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 
     const inputFoto = document.getElementById('foto');
     const preview = document.getElementById('preview-foto');
+    const form = document.getElementById('form-galeri');
 
+    let previewUrl = null;
+
+    // Preview dan validasi foto
     inputFoto.addEventListener('change', function (event) {
 
         const file = event.target.files[0];
 
-        if (file) {
-
-            if (!file.type.startsWith('image/')) {
-                alert('File harus berupa gambar!');
-                inputFoto.value = '';
-                return;
-            }
-
-            preview.src = URL.createObjectURL(file);
+        if (!file) {
+            return;
         }
 
+        if (previewUrl) {
+            URL.revokeObjectURL(previewUrl);
+            previewUrl = null;
+        }
+
+        if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+
+            Swal.fire({
+                icon: 'error',
+                title: 'Format Tidak Sesuai!',
+                text: 'Format foto harus JPG, JPEG, PNG, atau WEBP.',
+                confirmButtonColor: '#800000'
+            });
+
+            inputFoto.value = '';
+            return;
+        }
+
+        if (file.size > 2 * 1024 * 1024) {
+
+            Swal.fire({
+                icon: 'warning',
+                title: 'Ukuran Foto Terlalu Besar!',
+                text: 'Ukuran foto maksimal 2 MB.',
+                confirmButtonColor: '#800000'
+            });
+
+            inputFoto.value = '';
+            return;
+        }
+
+        previewUrl = URL.createObjectURL(file);
+        preview.src = previewUrl;
     });
+
+    // Konfirmasi sebelum menyimpan perubahan
+    form.addEventListener('submit', function (event) {
+
+        if (!form.checkValidity()) {
+            return;
+        }
+
+        event.preventDefault();
+
+        Swal.fire({
+            title: 'Simpan Perubahan?',
+            text: 'Apakah kamu yakin ingin memperbarui data galeri ini?',
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonColor: '#800000',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'Ya, Simpan',
+            cancelButtonText: 'Batal'
+        }).then((result) => {
+
+            if (result.isConfirmed) {
+                form.submit();
+            }
+
+        });
+    });
+
+    // Notifikasi jika validasi Laravel gagal
+    @if ($errors->any())
+        Swal.fire({
+            icon: 'error',
+            title: 'Gagal Memperbarui!',
+            text: 'Periksa kembali data yang kamu masukkan.',
+            confirmButtonColor: '#800000'
+        });
+    @endif
 
 });
 </script>
