@@ -552,4 +552,48 @@
             </div>
          </div>
       </section>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const filterButtons = document.querySelectorAll('#menu .filtbtn');
+    const menuItems = document.querySelectorAll('#mgrid .mwrap');
+
+    filterButtons.forEach(button => {
+
+        button.addEventListener('click', function () {
+
+            // Ambil kategori yang dipilih
+            const selectedCategory = this.dataset.f;
+
+            // Ubah tombol aktif
+            filterButtons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            this.classList.add('active');
+
+            // Filter produk berdasarkan kategori
+            menuItems.forEach(item => {
+
+                const productCategory = item.dataset.c;
+
+                if (
+                    selectedCategory === 'all' ||
+                    selectedCategory === productCategory
+                ) {
+                    item.classList.remove('d-none');
+                } else {
+                    item.classList.add('d-none');
+                }
+
+            });
+
+        });
+
+    });
+
+});
+</script>
 @endsection
