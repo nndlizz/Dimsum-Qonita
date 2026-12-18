@@ -116,13 +116,13 @@
                     <input type="password" name="password" id="password" class="form-control form-control-lg bg-light border-0 fs-6" placeholder="Masukkan password" required>
                     
                     <!-- Tombol Show/Hide Password -->
-                    <button class="btn btn-light bg-light border-0 text-muted px-3" type="button" id="togglePassword" tabindex="-1">
+                    <button class="btn btn-light bg-light border-0 text-muted px-3 toggle-password" type="button" data-target="password" data-icon="iconEye" tabindex="-1">
                         <i class="fas fa-eye" id="iconEye"></i>
                     </button>
                 </div>
 
                 <div class="form-text text-muted mt-1" style="font-size: 11.5px;">
-                    * Minimal 8 karakter, wajib mengandung huruf kapital, angka, dan simbol (contoh: <strong>Qonita1!</strong>).
+                    *Minimal 8 karakter, wajib mengandung huruf kapital, angka, dan simbol (contoh: <strong>Qonita1!</strong>).
                 </div>
 
                 <div class="mb-4">
@@ -133,8 +133,8 @@
                     <input type="password" name="password_confirmation" id="password_confirmation" class="form-control form-control-lg bg-light border-0 fs-6" placeholder="Ulangi kata sandi" required>
 
                     <!-- Tombol Show/Hide Password -->
-                    <button class="btn btn-light bg-light border-0 text-muted px-3" type="button" id="togglePassword" tabindex="-1">
-                        <i class="fas fa-eye" id="iconEye"></i>
+                    <button class="btn btn-light bg-light border-0 text-muted px-3 toggle-password" type="button" data-target="password_confirmation" data-icon="iconEyeConfirm" tabindex="-1">
+                        <i class="fas fa-eye" id="iconEyeConfirm"></i>
                     </button>
                 </div>
 
@@ -147,31 +147,34 @@
                     <span class="small text-muted">Sudah punya akun? </span>
                     <a href="{{ route('login') }}" class="small fw-bold" style="color: #800000; text-decoration: underline;">Masuk</a>
                 </div>
+            </form>
+        </div>
+    </div>
+</div>
 
 <!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
 
-<!-- Konten form registrasi/login kamu di atas... -->
+<!-- BAGIAN PENEMPATAN SCRIPT -->
+<script>
+    document.querySelectorAll('.toggle-password').forEach(function (button) {
+        button.addEventListener('click', function () {
+            const passwordInput = document.getElementById(this.dataset.target);
+            const iconEye = document.getElementById(this.dataset.icon);
 
-    <!-- BAGIAN PENEMPATAN SCRIPT -->
-    <script>
-        document.getElementById('togglePassword').addEventListener('click', function () {
-            const passwordInput = document.getElementById('password');
-            const iconEye = document.getElementById('iconEye');
+            if (!passwordInput || !iconEye) return;
 
-            // Ubah tipe input dari password ke text, atau sebaliknya
             if (passwordInput.type === 'password') {
                 passwordInput.type = 'text';
                 iconEye.classList.remove('fa-eye');
-                iconEye.classList.add('fa-eye-slash'); // Ikon mata dicoret
+                iconEye.classList.add('fa-eye-slash');
             } else {
                 passwordInput.type = 'password';
                 iconEye.classList.remove('fa-eye-slash');
-                iconEye.classList.add('fa-eye'); // Ikon mata normal
+                iconEye.classList.add('fa-eye');
             }
         });
-    </script>
+    });
+</script>
 </body>
 </html>
