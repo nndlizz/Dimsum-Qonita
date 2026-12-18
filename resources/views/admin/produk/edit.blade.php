@@ -18,7 +18,7 @@
 <div class="container-fluid py-4">
 
     <div class="mb-4">
-        <h2 class="fw-bold mb-1">Edit Produk</h2>
+        <h2 class="fw-bold mb-1">Ubah Produk</h2>
         <p class="text-muted mb-0">Ubah informasi produk Qonita Food Store</p>
     </div>
 
