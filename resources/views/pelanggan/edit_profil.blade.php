@@ -114,7 +114,7 @@
     <!-- Header -->
     <div class="page-header mb-4">
         <div>
-            <h1 class="page-title">Edit Profil Saya</h1>
+            <h1 class="page-title">Ubah Profil Saya</h1>
             <p class="page-subtitle">
                 Perbarui informasi akun pelanggan.
             </p>

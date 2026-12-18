@@ -174,7 +174,7 @@
 
                     {{-- Preview Foto --}}
                     <div class="col-md-4">
-                        <label class="form-label fw-semibold">Preview Foto</label>
+                        <label class="form-label fw-semibold">Foto Sebelumnya</label>
 
                         <div class="card border shadow-sm">
                             <div class="card-body text-center">

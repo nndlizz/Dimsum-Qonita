@@ -5,7 +5,7 @@
 
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
-        <h3 class="h3 mb-1 text-gray-800">Edit Galeri</h3>
+        <h3 class="h3 mb-1 text-gray-800">Ubah Galeri</h3>
         <p class="text-muted small mb-0">
             Perbarui informasi foto galeri Qonita Food Store.
         </p>
@@ -21,7 +21,7 @@
     <div class="card shadow mb-4 border-0">
         <div class="card-header py-3 bg-white">
             <h4 class="m-0 font-weight-bold" style="color: #800000;">
-                Edit Galeri
+                Ubah Galeri
             </h4>
         </div>
 
@@ -165,7 +165,7 @@
 
                     {{-- Preview Foto --}}
                     <div class="col-md-4">
-                        <label class="form-label fw-semibold">Preview Foto</label>
+                        <label class="form-label fw-semibold">Foto Sebelumnya</label>
 
                         <div class="card border shadow-sm">
                             <div class="card-body text-center">
