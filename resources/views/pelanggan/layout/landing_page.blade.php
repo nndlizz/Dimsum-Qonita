@@ -327,9 +327,7 @@
                                     alt="Gambar produk">
                             @endif
 
-                            <div class="mhrt">
-                                <i class="far fa-heart"></i>
-                            </div>
+                            
                         </div>
 
                         <div class="mbody">
