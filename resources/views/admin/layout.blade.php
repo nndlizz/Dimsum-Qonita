@@ -25,6 +25,7 @@
 
     <!-- Main CSS -->
     <link rel="stylesheet" href="{{ asset('template_admin/assets/css/main.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     @stack('styles')
 </head>

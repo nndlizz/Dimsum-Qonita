@@ -1,3 +1,4 @@
+
 @extends('admin.layout')
 
 @section('content')
@@ -11,10 +12,6 @@
             <i class="fas fa-plus"></i> + Tambah Akun
         </a>
     </div>
-
-    @if(session('success'))
-        <div class="alert alert-success">{{ session('success') }}</div>
-    @endif
 
     <div class="page-content">
         <div class="card shadow mb-4">
@@ -61,6 +58,7 @@
                                     $srcGambar .= (str_contains($srcGambar, '?') ? '&' : '?') . 'v=' . $ver;
                                 }
                             @endphp
+
                             <tr>
                                 <td class="fw-bold">{{ $admin->nama_admin }}</td>
                                 <td>{{ $admin->email }}</td>
@@ -88,17 +86,18 @@
                                 </td>
                                 <td>{{ $admin->jenis_kelamin ?? '-' }}</td>
                                 <td>{{ $admin->alamat ?? '-' }}</td>
-
                                 <td>
                                     <div class="d-flex justify-content-center align-items-center gap-1">
                                         <a href="{{ route('admin.akun.edit', $admin->id_admin) }}" class="btn btn-sm btn-warning text-white" title="Edit">
-                                            <!-- <i class="fas fa-edit"></i> -->
-                                             <i class="bi bi-pencil-square"></i>
+                                            <i class="bi bi-pencil-square"></i>
                                         </a>
+
                                         <form action="{{ route('admin.akun.hapus', $admin->id_admin) }}" method="POST" class="d-inline form-delete">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></button>
+                                            <button type="submit" class="btn btn-danger btn-sm">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
                                         </form>
                                     </div>
                                 </td>
@@ -112,6 +111,21 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    @if(session('success'))
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                Swal.fire({
+                    title: 'Berhasil!',
+                    text: @json(session('success')),
+                    icon: 'success',
+                    confirmButtonColor: '#800000',
+                    confirmButtonText: 'OK'
+                });
+            });
+        </script>
+    @endif
+
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             document.querySelectorAll('.form-delete').forEach(form => {
@@ -120,7 +134,7 @@
 
                     Swal.fire({
                         title: 'Yakin ingin menghapus akun ini?',
-                        text: "Data yang dihapus tidak dapat dikembalikan!",
+                        text: 'Data yang dihapus tidak dapat dikembalikan!',
                         icon: 'warning',
                         showCancelButton: true,
                         confirmButtonColor: '#800000',

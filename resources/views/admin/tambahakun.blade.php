@@ -1,3 +1,4 @@
+
 @extends('admin.layout')
 
 @section('content')
@@ -7,21 +8,11 @@
         <a href="{{ route('admin.akun.index') }}" class="btn btn-secondary px-4">Kembali</a>
     </div>
 
-    @if ($errors->any())
-        <div class="alert alert-danger">
-            <ul class="mb-0">
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
-
     <div class="card shadow mb-4">
         <div class="card-body">
-            <form action="{{ route('admin.akun.simpan') }}" method="POST" enctype="multipart/form-data">
+            <form id="formTambahAkun" action="{{ route('admin.akun.simpan') }}" method="POST" enctype="multipart/form-data">
                 @csrf
-                
+
                 <div class="mb-3">
                     <label class="form-label font-weight-bold">Nama Petugas</label>
                     <input type="text" name="nama_admin" class="form-control" value="{{ old('nama_admin') }}" required>
@@ -50,7 +41,6 @@
                     </select>
                 </div>
 
-                <!-- Gambar bersifat Opsional -->
                 <div class="mb-3">
                     <label class="form-label font-weight-bold">Gambar / Foto Profil (Opsional)</label>
                     <input type="file" name="gambar" class="form-control">
@@ -79,4 +69,35 @@
         </div>
     </div>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('formTambahAkun');
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+        }
+
+        Swal.fire({
+            title: 'Simpan Akun Petugas?',
+            text: 'Pastikan seluruh data petugas sudah benar.',
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonColor: '#800000',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'Ya, Simpan',
+            cancelButtonText: 'Batal',
+            reverseButtons: true
+        }).then((result) => {
+            if (result.isConfirmed) {
+                form.submit();
+            }
+        });
+    });
+});
+</script>
 @endsection
